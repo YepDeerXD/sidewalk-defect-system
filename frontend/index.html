@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Система контроля состояния городских тротуаров</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/style.css?v=parallel-safe-v1" />
+  <link rel="icon" type="image/png" href="/favicon.png?v=1">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="top-header">
+        <div>
+          <div class="system-title">Автоматизированная система контроля состояния городских тротуаров</div>
+          <div class="system-subtitle">Приём обращений о повреждениях тротуарного покрытия</div>
+        </div>
+      </header>
+
+      <section id="formScreen">
+        <div class="header">
+          <div class="badge">Городская инфраструктура</div>
+          <h1>Создание обращения о повреждении тротуара</h1>
+          <p>Загрузите фотографию повреждённого участка, укажите место и отправьте обращение на автоматический анализ.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div>
+              <strong>Загрузите фото</strong>
+              <span>JPG, PNG, WEBP, HEIC/HEIF</span>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <div>
+              <strong>Укажите место</strong>
+              <span>Адрес, геометка или карта</span>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <div>
+              <strong>Отправьте обращение</strong>
+              <span>Данные будут сохранены в системе</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="reportForm" class="form" novalidate>
+          <div class="field">
+            <label>Фотография тротуара</label>
+
+            <div id="dropZone" class="drop-zone">
+              <input
+                id="photoInput"
+                name="photo"
+                type="file"
+                accept="image/*,.heic,.heif"
+                hidden
+              />
+              <div class="drop-icon">📷</div>
+              <div class="drop-title">Перетащите фото сюда</div>
+              <div class="drop-subtitle">или нажмите, чтобы выбрать файл</div>
+              <div id="fileName" class="file-name"></div>
+            </div>
+
+            <div id="exifStatus" class="hint">
+              После выбора фото сайт попробует определить координаты из геометки.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="addressInput">Адрес</label>
+
+            <div class="address-search-row">
+              <input
+                id="addressInput"
+                name="address"
+                type="text"
+                placeholder="Например: Калининград, Ленинский проспект, 30"
+              />
+
+              <button id="geocodeAddressButton" type="button" class="secondary-button address-search-button">
+                Найти адрес
+              </button>
+            </div>
+
+            <div class="hint">
+              Можно ввести адрес вручную или поставить точку на карте.
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Местоположение</label>
+
+            <div class="map-actions">
+              <button id="findAddressButton" type="button" class="secondary-button">
+                Выбрать точку на карте
+              </button>
+
+              <button id="clearLocationButton" type="button" class="secondary-button muted">
+                Сбросить точку
+              </button>
+            </div>
+
+            <div id="mapContainer" class="map-container hidden">
+              <div id="map" class="map"></div>
+            </div>
+
+            <div id="mapStatus" class="hint">
+              Карта скрыта. Нажмите «Выбрать точку на карте», чтобы выбрать точку вручную.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dateInput">Дата съёмки</label>
+            <input id="dateInput" name="captured_at" type="date" />
+            <div class="hint">
+              Если дата неизвестна, поле можно оставить без изменений.
+            </div>
+          </div>
+
+          <input id="latitudeInput" name="latitude" type="hidden" />
+          <input id="longitudeInput" name="longitude" type="hidden" />
+
+          <button id="submitButton" class="submit" type="submit">
+            Отправить обращение
+          </button>
+
+          <div id="resultBox" class="result hidden"></div>
+        </form>
+      </section>
+
+      <section id="thanksScreen" class="thanks-screen hidden">
+        <div class="success-icon">✓</div>
+        <h2>Обращение получено</h2>
+        <p>
+          Спасибо, что помогаете делать город лучше.
+          Ваше обращение передано в систему и будет обработано автоматически.
+        </p>
+
+        <div class="request-card">
+          <span>Номер обращения</span>
+          <strong id="thanksRequestId">—</strong>
+        </div>
+
+        <button id="newReportButton" class="submit" type="button">
+          Отправить ещё одно обращение
+        </button>
+      </section>
+
+      <footer class="footer">
+        Автоматизированная система контроля состояния городских тротуаров
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/script.js?v=parallel-safe-v1"></script>
+</body>
+</html>

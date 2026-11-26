@@ -1,0 +1,9 @@
+# Python 3.12
+# CPU-вариант PyTorch. Использовать только если нет NVIDIA GPU.
+#
+# Устанавливать вместо requirements-gpu.txt:
+#   pip install -r requirements-cpu.txt
+
+torch==2.7.1
+torchvision==0.22.1
+torchaudio==2.7.1

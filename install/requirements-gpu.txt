@@ -1,0 +1,14 @@
+# Python 3.12
+# PyTorch для NVIDIA GPU / CUDA.
+#
+# Устанавливать первым:
+#   pip install -r requirements-gpu.txt
+#
+# Проверка после установки:
+#   python -c "import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+torchaudio==2.7.1+cu128
